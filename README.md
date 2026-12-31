@@ -38,3 +38,7 @@ Or open the root `index.html` directly for basic practice (browser PDF storage i
 * Local browser storage and portable JSON backup
 
 The exercise bank is original companion material, not a reproduction of the textbooks. The books or their full PDFs are not included. Lesson numbers and page references follow ALMA Edizioni's public tables of contents: [Nuovo Espresso 1](https://www.almaedizioni.it/wp-content/uploads/2019/10/nesp1_indice-intro.pdf) and [Nuovo Espresso 2](https://www.almaedizioni.it/wp-content/uploads/2019/10/ne2_indiceintro.pdf). Lesson names and summaries in the interface are paraphrased and original. Closed answers are matched against expected responses; open writing uses example answers, limited rule based hints, and self review. This version has no external AI grading or cloud synchronization.
+
+## Feedback & Suggestions
+
+Your feedback and suggestions are welcome! If you have ideas for new features, exercises, or ways to improve the website, please email me at [mbnshd2000@gmail.com](mailto:mbnshd2000@gmail.com).
