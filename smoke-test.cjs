@@ -1,6 +1,6 @@
 const fs=require("fs"),vm=require("vm"),assert=require("assert");
 const app={innerHTML:""},ctx={console,Intl,Date,Math,JSON,structuredClone,setTimeout,clearTimeout,localStorage:{getItem(){return null},setItem(){}},document:{documentElement:{dataset:{}},querySelector(s){return s==="#app"?app:null},addEventListener(){}},window:{scrollTo(){}}};
-vm.createContext(ctx);for(const f of ["data.js","lessons.js","lesson-ui.js","app.js"])vm.runInContext(fs.readFileSync("dist/"+f,"utf8"),ctx);
+vm.createContext(ctx);for(const f of ["data.js","lessons.js","study-guide.js","lesson-ui.js","book-pdf.js","app.js"])vm.runInContext(fs.readFileSync("dist/"+f,"utf8"),ctx);
 assert(app.innerHTML.includes("Practice by topic"));assert(vm.runInContext("bank.length",ctx)>=50);
 vm.runInContext("view='grammar';render()",ctx);assert(app.innerHTML.includes("Essere"));
 vm.runInContext("active=all().find(q=>q.skill==='grammar').id; render()",ctx);assert(app.innerHTML.includes("Check and save"));
@@ -17,8 +17,12 @@ for(const level of ["A1","A2"]){
   vm.runInContext(`openLesson(${n})`,ctx);
   assert(vm.runInContext(`lessonQuestions(${n}).length>=3`,ctx));
   assert(vm.runInContext(`filtered().every(q=>q.level==='${level}'&&q.lesson===${n})`,ctx));
-  assert(app.innerHTML.includes("Lesson practice"));
+  assert(app.innerHTML.includes("Lesson practice"));assert(app.innerHTML.includes("Lesson study notes"));assert(app.innerHTML.includes("My books"));assert(app.innerHTML.includes("Choose PDF"));
  }
 }
 vm.runInContext("state.lang='fa';openLesson(10);render()",ctx);assert(app.innerHTML.includes("تمرین‌های درس"));assert(ctx.document.documentElement.dir==="rtl");
+assert(vm.runInContext("bank.length===153",ctx));
+assert(vm.runInContext("pdfPage(5,2)===7&&pdfPage(5,-9)===1",ctx));
+assert(vm.runInContext("STUDY_GUIDES.A1.length===10&&STUDY_GUIDES.A2.length===10",ctx));
+assert(vm.runInContext("bank.filter(q=>q.id.startsWith(\"guide_\")).length===60",ctx));
 console.log("Smoke test passed: 20 lessons, level separation, unique IDs, all lesson filters, UI, themes, language, and answer matching.");

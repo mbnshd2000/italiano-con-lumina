@@ -2,20 +2,35 @@
 
 A bilingual, browser based Italian study studio for Nuovo Espresso 1 (A1) and Nuovo Espresso 2 (A2).
 
+## Open the website
+
+The public GitHub Pages site is configured to use the root of `main`. The root HTML entry loads the same assets as the `dist/` folder. [Open Italiano con Lumina](https://mbnshd2000.github.io/italiano-con-lumina/).
+
 ## Run locally
 
-Serve the `dist` directory with any static HTTP server, for example:
+Clone the repository, then serve the `dist` directory with Python 3. No packages, API keys or build step are needed.
+
+```sh
+git clone https://github.com/mbnshd2000/italiano-con-lumina.git
+cd italiano-con-lumina
+```
+
+Or use GitHub’s Code → Download ZIP, extract the folder, and open a terminal there. Then run:
 ```sh
 python -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000. To stop the local server, press Ctrl+C.
+
+Or open the root `index.html` directly for basic practice (browser PDF storage is more reliable through the local server). Run `node smoke-test.cjs` to test if Node.js is installed.
 
 ## Features
 
 * English and Persian interfaces, with right to left support and translated explanations
 * Separate A1 and A2 banks and study records
-* Ten lessons per level with independent companion drills, progress, sequential practice and book page references
+* Ten lessons per level with independent companion drills, bilingual study notes, vocabulary, progress, sequential practice and book page references
+* 153 original practice exercises, with 60 additional retrieval drills
+* Attach personal textbook and workbook PDFs by level, open lesson pages, and calibrate page offsets. PDFs remain in the browser’s IndexedDB, or only the current tab if storage is unavailable; they are never uploaded. They are not included in study-record JSON backups.
 * Topic and skill filtering, submitted answers, feedback and answer history
 * Original companion activities and custom workbook entries
 * Difficulty bookmarks, spaced review and progress statistics
